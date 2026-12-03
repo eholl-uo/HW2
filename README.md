@@ -28,7 +28,8 @@ The processed count table is versioned in 'data/'.
 HW2/
 ├── README.md
 ├── .gitignore
-├── report.qmd                  <- Quarto report (renders to report.html)
+├── report.qmd                  <- Quarto report
+├── report.html                 <- HTML Quarto report
 ├── data/
 │   └── Stickle_RNAseq.tsv
 ├── scripts/
@@ -38,6 +39,7 @@ HW2/
     ├── gene_stats_table.tsv
     ├── gene_panel.svg
     └── mean_variance.svg
+└── report_files/                  <- Files added on when rendered html in Positron, not needed for evaluation
 ```
 ## Requirements
 
