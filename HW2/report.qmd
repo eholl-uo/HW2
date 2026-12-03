@@ -73,7 +73,36 @@ SVG("results/mean_variance.svg")
 
 ## Methods
 
-We measured `{python} n_genes` genes in `{python} n_fish` fish across
-`{python} n_geno` genotypes and `{python} n_micro` microbiota treatments.
+We measured `{python} n_genes` genes in `{python} n_fish` fish.
 Code and documentation are available at
 <https://github.com/eholl-uo/HW2>.
+
+### Computing environment
+
+```{python}
+#| include: false
+import platform, sys, subprocess
+from datetime import date
+import pandas as pd, seaborn as sns, matplotlib
+
+os_text = f"{platform.system()} {platform.release()}"
+py_text = platform.python_version()
+env_text = sys.prefix.split("\\")[-1].split("/")[-1]   # name of the active environment
+
+try:
+    quarto_text = subprocess.run(["quarto", "--version"], capture_output=True,
+                                 text=True).stdout.strip()
+except Exception:
+    quarto_text = "unknown"
+
+run_date = date.today().strftime("%B %d, %Y")
+```
+
+All analyses were run locally on a personal computer (`{python} os_text`) in
+Positron, using Python `{python} py_text` (environment: `{python} env_text`)
+and Quarto `{python} quarto_text`. Data handling and summary statistics used
+pandas `{python} pd.__version__`, and figures were made with seaborn
+`{python} sns.__version__` and matplotlib `{python} matplotlib.__version__`.
+The report was rendered on `{python} run_date`. The conda environment is
+specified in `environment.yml`, and the analysis script is
+`scripts/analyze_stickleback.py`.
