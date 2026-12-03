@@ -1,0 +1,25 @@
+# Raw reads and large intermediates (template: raw reads are not stored in the repo)
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.sam
+*.sra
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Quarto build files
+/.quarto/
+*_files/
+*.quarto_ipynb
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
