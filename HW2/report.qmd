@@ -1,0 +1,74 @@
+---
+title: "Homework 2: Evaluation of Stickleback RNAseq Dataset"
+author: "Emma Holloway"
+date: today
+format:
+  html:
+    toc: true          # table of contents
+execute:
+  echo: false          # hide code everywhere, unless a chunk override
+---
+
+## Work
+```{python}
+#| include: False
+
+import pandas as pd
+
+stickle = pd.read_table("data/Stickle_RNAseq.tsv")
+
+id_cols = ["Individual", "Genotype", "Microbiota", "Geno&Micro"]
+n_genes = stickle.shape[1] - len(id_cols)
+n_fish = stickle.shape[0]
+```
+We measured `{python} n_genes` genes in
+`{python} n_fish` fish **2 genotypes and 2 microbiota treatments**.
+
+```{python}
+#| include: False
+
+genes = ['Gene17', 'Gene117', 'Gene217', 'Gene317']
+gene_text = ", ".join(genes[:-1]) + ", and " + genes[-1]
+n_focus = len(genes)
+
+```
+
+I wanted to isolate specific genes that possessed my favorite number to evaluate if random choices could have significant similarities when evaluating. For this evaluation, I examined `{python} n_focus` genes in more detail: **`{python} gene_text`**.
+
+To further analyze the selected genes to understand difference, I visualized their counts by
+host genotype and microbiota treatment, as shown in @fig-gene1. From this plot, we can see the genes have high variability with different host genotypes and microbiota. It is important to understand if this trend witnessed in `{python} n_focus` genes was similar in `{python} n_genes` genes. 
+
+```{python}
+#| label: fig-gene1
+#| fig-cap: "Stickleback gut RNA-seq counts for four genes by host genotype and microbiota treatment."
+#| fig-alt: "Faceted violin plots of read counts for four genes."
+from IPython.display import SVG
+SVG("results/gene_panel.svg")
+```
+
+
+To understand the overall trend, I evaluated a mean-variance plot. For each gene $g$, I computed the mean and sample variance of read counts
+across fish:
+
+$$
+\bar{y}_g = \frac{1}{n}\sum_{i=1}^{n} y_{gi}, \qquad
+s_g^2 = \frac{1}{n-1}\sum_{i=1}^{n}\left(y_{gi} - \bar{y}_g\right)^2
+$$ {#eq-meanvar-stats}
+
+If counts followed a Poisson distribution, the variance would equal the mean
+(@eq-poisson).
+
+$$
+\mathrm{Var}(Y_g) = \mathbb{E}(Y_g) = \mu_g
+$$ {#eq-poisson}
+
+The results from these equations can be seen in @fig-meanvar, @eq-poisson is the dashed line. Genes falling above this line are overdispersed. This indicates that the genes in this dataset are overdispersed. 
+
+```{python}
+#| label: fig-meanvar
+#| fig-cap: "Mean-variance relationship across all genes on log scales. The dashed line marks variance = mean."
+#| fig-alt: "Scatter plot of gene variance against gene mean on log axes."
+SVG("results/mean_variance.svg")
+```
+
+## Methods
