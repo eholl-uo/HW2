@@ -72,3 +72,8 @@ SVG("results/mean_variance.svg")
 ```
 
 ## Methods
+
+We measured `{python} n_genes` genes in `{python} n_fish` fish across
+`{python} n_geno` genotypes and `{python} n_micro` microbiota treatments.
+Code and documentation are available at
+<https://github.com/eholl-uo/HW2>.
